@@ -11,81 +11,173 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
-      background: radial-gradient(circle at 15% 15%, #0f2e24 0%, #07131f 48%, #040812 100%);
+      background: linear-gradient(180deg, #d7e5f3 0%, #eaf1f8 36%, #f7f9fc 72%, #ffffff 100%);
       min-height: 100vh;
       overflow-x: hidden;
-      color: #f8fafc;
+      color: #0f172a;
     }
     .font-serif-title {
       font-family: "Playfair Display", Georgia, serif;
     }
-    /* Apple Liquid Glass */
+
+    /* Apple White Liquid Glass */
     .liquid-glass {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(255, 255, 255, 0.52) 100%
+      );
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        0 28px 70px rgba(15, 23, 42, 0.10),
+        0 4px 16px rgba(15, 23, 42, 0.04),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.18);
     }
+
     .liquid-pill {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
+
     .liquid-input {
-      background: rgba(15, 23, 42, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      color: #0f172a;
       transition: all 0.2s ease;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .liquid-input:focus {
       outline: none;
-      border-color: rgba(251, 191, 36, 0.8);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
-      background: rgba(15, 23, 42, 0.68);
+      border-color: #b45309;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.14);
+      background: #ffffff;
     }
-    .btn-apple-gold {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
-      box-shadow: 0 10px 30px rgba(217, 119, 6, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+
+    .btn-apple-champagne {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn-apple-gold:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.07);
-      box-shadow: 0 14px 36px rgba(217, 119, 6, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    .btn-apple-champagne:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+      box-shadow:
+        0 18px 36px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .btn-apple-gold:active:not(:disabled) {
-      transform: scale(0.98);
+    .btn-apple-champagne:active:not(:disabled) {
+      transform: scale(0.985);
     }
-    .btn-apple-gold:disabled {
-      opacity: 0.55;
+    .btn-apple-champagne:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
-    .ambient-orb {
+
+    /* Resplandores suaves de luz invernal */
+    .winter-glow {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(95px);
-      opacity: 0.35;
+      filter: blur(90px);
       pointer-events: none;
       z-index: 0;
     }
-    #snow-canvas {
+
+    /* Lienzo de nieve y estela mágica */
+    #winter-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Trineo de Santa con renos cruzando el cielo */
+    .santa-sky-track {
+      position: fixed;
+      top: 7%;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .santa-caravan {
+      position: absolute;
+      top: 28px;
+      left: -460px;
+      width: 430px;
+      height: 110px;
+      animation: sleighFlight 26s linear infinite, sleighBob 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(100, 116, 139, 0.22));
+    }
+
+    @keyframes sleighFlight {
+      0% {
+        transform: translateX(-60px);
+      }
+      100% {
+        transform: translateX(calc(100vw + 520px));
+      }
+    }
+
+    @keyframes sleighBob {
+      0%, 100% {
+        margin-top: 0px;
+      }
+      50% {
+        margin-top: -14px;
+      }
+    }
+
+    @keyframes reindeerGallop {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(-2.5deg);
+      }
+    }
+
+    .reindeer-group-1 {
+      animation: reindeerGallop 0.85s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .reindeer-group-2 {
+      animation: reindeerGallop 0.85s ease-in-out 0.25s infinite;
+      transform-origin: center;
+    }
+
+    /* Paisaje nevado minimalista en la parte inferior */
+    .snow-landscape {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 210px;
+      pointer-events: none;
       z-index: 1;
     }
+
     .wheel-pointer {
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.25));
     }
+
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
@@ -93,38 +185,125 @@
     .float-soft {
       animation: floatSoft 4.5s ease-in-out infinite;
     }
-    select option {
-      background-color: #0f172a;
-      color: #f8fafc;
-    }
   </style>
 </head>
-<body class="relative flex flex-col justify-between selection:bg-amber-400/30">
+<body class="relative flex flex-col justify-between selection:bg-amber-200">
 
-  <!-- Orbes ambientales -->
-  <div class="ambient-orb w-80 h-80 bg-emerald-600 -top-24 -left-20"></div>
-  <div class="ambient-orb w-96 h-96 bg-red-700 top-1/3 -right-24"></div>
-  <div class="ambient-orb w-80 h-80 bg-amber-500 -bottom-24 left-1/3"></div>
+  <!-- Resplandores de luz blanca / champán -->
+  <div class="winter-glow w-[520px] h-[520px] bg-white/90 -top-32 left-1/4"></div>
+  <div class="winter-glow w-[440px] h-[440px] bg-amber-100/70 top-12 right-10"></div>
+  <div class="winter-glow w-[500px] h-[500px] bg-sky-100/80 bottom-10 -left-20"></div>
 
-  <!-- Nieve sutil -->
-  <canvas id="snow-canvas"></canvas>
+  <!-- Escena aérea: Santa Claus y sus renos cruzando el cielo -->
+  <div class="santa-sky-track" aria-hidden="true">
+    <svg id="santa-svg" class="santa-caravan" viewBox="0 0 520 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sleighMetallic" x1="0" y1="0" x2="520" y2="130" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.65"/>
+          <stop offset="55%" stop-color="#64748B" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#B45309" stop-opacity="0.85"/>
+        </linearGradient>
+        <linearGradient id="goldTrim" x1="0" y1="0" x2="180" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#B45309"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Estela luminosa detrás del trineo -->
+      <path d="M5 88 Q 55 78, 105 86" stroke="url(#goldTrim)" stroke-width="2" stroke-dasharray="4 5" opacity="0.55"/>
+      <path d="M18 98 Q 65 92, 112 96" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.45"/>
+
+      <!-- Trineo elegante y Santa -->
+      <g>
+        <!-- Patín del trineo -->
+        <path d="M62 103 H155 C168 103, 175 94, 170 86 C167 81, 160 82, 159 87" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M82 103 L86 92 M136 103 L140 92" stroke="url(#goldTrim)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Cuerpo del trineo -->
+        <path d="M68 62 C72 86, 86 93, 115 93 H150 C158 93, 163 85, 160 75 C152 76, 144 73, 140 66 H112 C104 66, 98 58, 86 56 C76 54, 67 57, 68 62 Z" fill="url(#sleighMetallic)"/>
+        <!-- Saco de regalos -->
+        <circle cx="93" cy="54" r="13" fill="#94A3B8" opacity="0.85"/>
+        <rect x="85" y="40" width="9" height="9" rx="2" transform="rotate(-14 85 40)" fill="#D97706" opacity="0.8"/>
+        <!-- Silueta de Santa -->
+        <circle cx="122" cy="54" r="9" fill="#64748B"/>
+        <circle cx="123" cy="42" r="5.5" fill="#64748B"/>
+        <!-- Gorro de Santa -->
+        <path d="M118 39 C121 31, 130 31, 134 36 L126 40 Z" fill="#B45309"/>
+        <circle cx="135" cy="36" r="2.2" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Riendas doradas -->
+      <path d="M134 55 Q 210 68, 285 60 Q 355 54, 425 56" stroke="#D97706" stroke-width="1.3" opacity="0.65"/>
+      <path d="M134 58 Q 215 74, 295 66 Q 365 60, 445 61" stroke="#94A3B8" stroke-width="1.1" opacity="0.55"/>
+
+      <!-- Pareja trasera de renos -->
+      <g class="reindeer-group-2" transform="translate(250, 32)">
+        <!-- Cuerpo -->
+        <ellipse cx="44" cy="34" rx="17" ry="8.5" fill="url(#sleighMetallic)"/>
+        <!-- Cuello y cabeza -->
+        <path d="M55 30 L64 17 L74 18 L72 24 L61 35 Z" fill="url(#sleighMetallic)"/>
+        <!-- Astas -->
+        <path d="M63 17 L60 6 M60 11 L55 8 M61 9 L66 6" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Patas en salto -->
+        <path d="M32 39 L22 51 M38 40 L31 53 M53 39 L63 49 M57 38 L69 45" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pareja media de renos -->
+      <g class="reindeer-group-1" transform="translate(335, 25)">
+        <ellipse cx="44" cy="34" rx="17" ry="8.5" fill="url(#sleighMetallic)"/>
+        <path d="M55 30 L64 17 L74 18 L72 24 L61 35 Z" fill="url(#sleighMetallic)"/>
+        <path d="M63 17 L60 6 M60 11 L55 8 M61 9 L66 6" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M32 39 L21 50 M38 40 L30 52 M53 39 L64 48 M57 38 L70 44" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Reno guía (Rodolfo) -->
+      <g class="reindeer-group-2" transform="translate(420, 20)">
+        <ellipse cx="44" cy="34" rx="17.5" ry="8.8" fill="url(#sleighMetallic)"/>
+        <path d="M55 30 L64 17 L75 18 L73 24 L61 35 Z" fill="url(#sleighMetallic)"/>
+        <path d="M63 17 L60 5 M60 11 L55 7 M61 9 L67 5" stroke="#64748B" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M32 39 L21 50 M38 40 L30 52 M53 39 L64 48 M57 38 L70 44" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Destello cálido nariz -->
+        <circle cx="75.5" cy="20" r="3" fill="#EF4444"/>
+        <circle cx="75.5" cy="20" r="6" fill="#EF4444" opacity="0.28"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Colinas nevadas y pinos minimalistas al fondo -->
+  <svg class="snow-landscape" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <!-- Colina lejana -->
+    <path d="M0 125 Q 340 65, 720 115 T 1440 95 L 1440 220 L 0 220 Z" fill="#e2ecf6" opacity="0.75"/>
+    <!-- Pinos minimalistas -->
+    <g fill="#cbd8e8" opacity="0.7">
+      <polygon points="110,115 94,155 126,155"/>
+      <polygon points="110,98 98,130 122,130"/>
+      <polygon points="148,125 135,158 161,158"/>
+      <polygon points="1290,108 1272,152 1308,152"/>
+      <polygon points="1290,90 1276,125 1304,125"/>
+      <polygon points="1335,120 1320,156 1350,156"/>
+    </g>
+    <!-- Colina frontal blanca pura -->
+    <path d="M0 155 Q 420 105, 860 150 T 1440 135 L 1440 220 L 0 220 Z" fill="#ffffff" opacity="0.95"/>
+  </svg>
+
+  <!-- Canvas de nieve abundante y destellos del trineo -->
+  <canvas id="winter-canvas"></canvas>
 
   <!-- Barra superior Liquid Glass -->
-  <header class="relative z-20 w-full px-4 pt-4">
-    <div class="max-w-4xl mx-auto liquid-pill rounded-full px-5 py-3 flex items-center justify-between gap-3">
+  <header class="relative z-20 w-full px-4 pt-5">
+    <div class="max-w-5xl mx-auto liquid-pill rounded-full px-6 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="text-xl" aria-hidden="true">🎄</span>
-        <span class="font-semibold tracking-tight text-sm sm:text-base text-white truncate">
+        <span class="text-xl" aria-hidden="true">❄️</span>
+        <span class="font-bold tracking-tight text-sm sm:text-base text-slate-900 truncate">
           Navidad con la Familia Ortiz
         </span>
       </div>
 
       <div id="nav-actions" class="hidden items-center gap-2">
-        <span id="nav-username" class="hidden sm:inline-block text-xs font-medium text-amber-200/90 bg-white/10 px-3 py-1.5 rounded-full"></span>
-        <button id="btn-open-admin" class="hidden text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-slate-950 hover:bg-amber-100 transition shadow">
+        <span id="nav-username" class="hidden sm:inline-block text-xs font-semibold text-amber-900 bg-amber-100/80 border border-amber-300/60 px-3.5 py-1.5 rounded-full"></span>
+        <button id="btn-open-admin" class="hidden text-xs font-bold px-4 py-1.5 rounded-full bg-slate-900 text-white hover:bg-slate-700 transition shadow-sm">
           Panel Admin
         </button>
-        <button id="btn-logout" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+        <button id="btn-logout" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white text-slate-800 border border-slate-200 transition">
           Salir
         </button>
       </div>
@@ -133,12 +312,12 @@
 
   <!-- Alerta de error de conexión -->
   <div id="config-warning" class="hidden relative z-20 max-w-xl mx-auto mt-6 px-4">
-    <div class="rounded-3xl bg-red-950/85 border border-red-400/40 p-5 text-sm text-red-100 backdrop-blur-xl space-y-2">
-      <p class="font-bold text-base">No se pudo conectar con Firebase</p>
-      <p class="text-red-200/90">
-        Verifica en Firebase Console que <strong>Firestore Database</strong> esté creado y que sus <strong>Reglas</strong> permitan leer y escribir en <code class="bg-black/40 px-1.5 py-0.5 rounded">navidad_ortiz</code>.
+    <div class="rounded-3xl bg-white/95 border border-rose-300 p-5 text-sm text-slate-900 shadow-xl backdrop-blur-xl space-y-2">
+      <p class="font-bold text-base text-rose-700">No se pudo conectar con Firebase</p>
+      <p class="text-slate-600">
+        Verifica en Firebase Console que <strong>Firestore Database</strong> esté creado y que sus <strong>Reglas</strong> permitan leer y escribir en <code class="bg-slate-100 px-1.5 py-0.5 rounded">navidad_ortiz</code>.
       </p>
-      <p id="config-error-detail" class="text-xs font-mono bg-black/40 border border-red-400/20 rounded-xl p-2.5 text-amber-200 break-all"></p>
+      <p id="config-error-detail" class="text-xs font-mono bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-rose-700 break-all"></p>
     </div>
   </div>
 
@@ -146,38 +325,39 @@
   <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
 
     <!-- Pantalla de carga -->
-    <section id="view-loading" class="liquid-glass rounded-[32px] p-10 text-center max-w-sm w-full">
-      <div class="w-10 h-10 border-2 border-amber-300/30 border-t-amber-300 rounded-full animate-spin mx-auto mb-4"></div>
-      <p class="text-sm text-slate-200/80 font-medium">Conectando con el Polo Norte...</p>
+    <section id="view-loading" class="liquid-glass rounded-[36px] p-12 text-center max-w-sm w-full">
+      <div class="w-10 h-10 border-2 border-slate-300 border-t-slate-900 rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="text-sm text-slate-600 font-medium">Preparando la nieve...</p>
     </section>
 
-    <!-- VISTA 1: Inicio de sesión -->
-    <section id="view-login" class="hidden liquid-glass rounded-[34px] p-7 sm:p-10 max-w-md w-full">
-      <div class="text-center mb-7">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300/30 to-red-500/30 border border-white/25 mb-4 float-soft">
+    <!-- VISTA 1: Inicio de sesión (Sin contraseña para invitados; solo Betito pide clave) -->
+    <section id="view-login" class="hidden liquid-glass rounded-[38px] p-8 sm:p-12 max-w-lg w-full">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-white shadow-md border border-slate-100 mb-5 float-soft">
           <span class="text-3xl">🎁</span>
         </div>
-        <h1 class="font-serif-title text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        <h1 class="font-serif-title text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
           Navidad con la Familia Ortiz
         </h1>
-        <p class="text-sm text-slate-300/85 mt-2">
-          Inicia sesión para girar la ruleta del intercambio navideño.
+        <p class="text-sm sm:text-base text-slate-600 mt-2.5">
+          Selecciona tu nombre para entrar y girar la ruleta del intercambio.
         </p>
       </div>
 
-      <form id="login-form" class="space-y-4">
+      <form id="login-form" class="space-y-5">
         <div>
-          <label for="login-user" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 ml-1">
+          <label for="login-user" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 ml-1">
             ¿Quién eres?
           </label>
-          <select id="login-user" required class="liquid-input w-full rounded-2xl px-4 py-3.5 text-sm text-white appearance-none">
+          <select id="login-user" required class="liquid-input w-full rounded-2xl px-4 py-4 text-base font-medium">
             <option value="">Selecciona tu nombre...</option>
           </select>
         </div>
 
-        <div>
-          <label for="login-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 ml-1">
-            Contraseña familiar
+        <!-- Campo de contraseña: SOLO aparece cuando se selecciona Betito (Admin) -->
+        <div id="pass-field-wrapper" class="hidden transition-all">
+          <label for="login-pass" class="block text-xs font-bold uppercase tracking-wider text-amber-800 mb-2 ml-1">
+            Contraseña de Administrador
           </label>
           <input
             id="login-pass"
@@ -185,110 +365,109 @@
             inputmode="numeric"
             autocomplete="current-password"
             placeholder="••••"
-            required
-            class="liquid-input w-full rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-400 tracking-widest"
+            class="liquid-input w-full rounded-2xl px-4 py-4 text-base tracking-widest"
           />
         </div>
 
-        <p id="login-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-400/30 rounded-xl px-3.5 py-2.5 text-center"></p>
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3 text-center"></p>
 
-        <button type="submit" class="btn-apple-gold w-full rounded-2xl py-3.5 text-sm font-bold text-slate-950 tracking-wide mt-2">
+        <button type="submit" class="btn-apple-champagne w-full rounded-2xl py-4 text-base font-bold tracking-wide mt-2">
           Entrar al Intercambio
         </button>
       </form>
     </section>
 
-    <!-- VISTA 2: Ruleta -->
-    <section id="view-wheel" class="hidden liquid-glass rounded-[36px] p-6 sm:p-9 max-w-xl w-full text-center">
-      <div class="mb-5">
-        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-300/90 bg-amber-400/10 border border-amber-300/25 px-3 py-1 rounded-full mb-2">
+    <!-- VISTA 2: Ruleta Blanca Minimalista (Más grande) -->
+    <section id="view-wheel" class="hidden liquid-glass rounded-[42px] p-7 sm:p-11 max-w-2xl w-full text-center">
+      <div class="mb-6">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 border border-amber-300/60 px-3.5 py-1 rounded-full mb-2.5">
           Intercambio Navideño
         </span>
-        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-white">
-          ¡Hola, <span id="wheel-greeting-name" class="text-amber-300"></span>!
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-slate-900">
+          ¡Hola, <span id="wheel-greeting-name" class="text-amber-700"></span>!
         </h2>
-        <p class="text-sm text-slate-300/85 mt-1">
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">
           Gira la ruleta una sola vez para descubrir a quién le darás regalo sorpresa.
         </p>
       </div>
 
-      <!-- Contenedor de la Ruleta -->
-      <div class="relative mx-auto w-[300px] h-[300px] sm:w-[370px] sm:h-[370px] my-6 flex items-center justify-center">
-        <!-- Puntero superior -->
-        <div class="wheel-pointer absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
-          <svg width="34" height="40" viewBox="0 0 34 40" fill="none">
-            <path d="M17 39L3 11C1 6.5 4.2 1 9.2 1H24.8C29.8 1 33 6.5 31 11L17 39Z" fill="url(#goldGrad)" stroke="#FFFBEB" stroke-width="2"/>
+      <!-- Contenedor amplio de la Ruleta -->
+      <div class="relative mx-auto w-[325px] h-[325px] sm:w-[440px] sm:h-[440px] md:w-[470px] md:h-[470px] my-7 flex items-center justify-center">
+        <!-- Puntero superior champán/blanco -->
+        <div class="wheel-pointer absolute -top-4 left-1/2 -translate-x-1/2 z-20">
+          <svg width="38" height="44" viewBox="0 0 38 44" fill="none">
+            <path d="M19 42L3 12C1 7 4.6 1 10.2 1H27.8C33.4 1 37 7 35 12L19 42Z" fill="url(#champagnePointer)" stroke="#FFFFFF" stroke-width="2.5"/>
             <defs>
-              <linearGradient id="goldGrad" x1="17" y1="1" x2="17" y2="39" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FDE68A"/>
-                <stop offset="1" stop-color="#B45309"/>
+              <linearGradient id="champagnePointer" x1="19" y1="1" x2="19" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D97706"/>
+                <stop offset="1" stop-color="#78350F"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
 
-        <!-- Aro exterior brillante -->
-        <div class="w-full h-full rounded-full p-2 bg-gradient-to-br from-amber-200/40 via-white/15 to-amber-600/30 shadow-[0_0_50px_rgba(251,191,36,0.18)]">
+        <!-- Aro exterior perlado -->
+        <div class="w-full h-full rounded-full p-2.5 bg-gradient-to-br from-white via-amber-100/80 to-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.14)] border border-white">
           <canvas id="wheel-canvas" class="w-full h-full rounded-full block"></canvas>
         </div>
 
-        <!-- Centro decorativo -->
-        <div class="absolute w-14 h-14 rounded-full bg-gradient-to-br from-white/95 to-amber-100/90 border-4 border-amber-500/80 shadow-xl flex items-center justify-center z-10 pointer-events-none">
-          <span class="text-xl">❄️</span>
+        <!-- Medallón central -->
+        <div class="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border-4 border-amber-400/70 shadow-lg flex items-center justify-center z-10 pointer-events-none">
+          <span class="text-2xl sm:text-3xl">❄️</span>
         </div>
       </div>
 
-      <p id="wheel-status-msg" class="text-xs text-amber-200/90 min-h-[18px] mb-3"></p>
+      <p id="wheel-status-msg" class="text-xs sm:text-sm font-medium text-amber-800 min-h-[20px] mb-4"></p>
 
-      <button id="btn-spin" class="btn-apple-gold w-full sm:w-auto sm:min-w-[260px] rounded-2xl px-8 py-4 text-base font-bold text-slate-950 tracking-wide">
+      <button id="btn-spin" class="btn-apple-champagne w-full sm:w-auto sm:min-w-[290px] rounded-2xl px-10 py-4 text-base sm:text-lg font-bold tracking-wide">
         ✨ Girar Ruleta
       </button>
     </section>
 
     <!-- VISTA 3: Resultado asignado -->
-    <section id="view-result" class="hidden liquid-glass rounded-[36px] p-8 sm:p-11 max-w-md w-full text-center">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-300/30 to-emerald-400/30 border border-white/30 mb-5 float-soft">
-        <span class="text-4xl">🎅</span>
+    <section id="view-result" class="hidden liquid-glass rounded-[40px] p-9 sm:p-12 max-w-lg w-full text-center">
+      <div class="inline-flex items-center justify-center w-18 h-18 rounded-3xl bg-white shadow-md border border-slate-100 p-4 mb-5 float-soft">
+        <span class="text-4xl">🎄</span>
       </div>
 
-      <p class="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
+      <p class="text-xs font-bold uppercase tracking-widest text-amber-800 mb-2">
         Tu persona secreta es
       </p>
 
-      <h2 id="result-greeting" class="text-base text-slate-200 mb-4"></h2>
+      <h2 id="result-greeting" class="text-base sm:text-lg text-slate-600 mb-5"></h2>
 
-      <div class="rounded-3xl bg-gradient-to-br from-white/15 to-white/5 border border-amber-300/40 py-6 px-5 mb-6 shadow-inner">
-        <p id="result-target-name" class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-300 tracking-tight break-words"></p>
+      <div class="rounded-3xl bg-white/90 border border-amber-200 py-7 px-6 mb-6 shadow-sm">
+        <p id="result-target-name" class="font-serif-title text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight break-words"></p>
       </div>
 
-      <p class="text-xs text-slate-300/80 leading-relaxed">
-        Guarda bien el secreto. Puedes volver a entrar cuando quieras con tu nombre y contraseña para consultar este resultado.
+      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        Guarda bien el secreto. Puedes volver a entrar cuando quieras seleccionando tu nombre para consultar este resultado.
       </p>
     </section>
 
   </main>
 
-  <!-- Pie de página discreto -->
-  <footer class="relative z-10 text-center pb-5 px-4 text-xs text-slate-400/75">
+  <!-- Pie de página minimalista -->
+  <footer class="relative z-10 text-center pb-5 px-4 text-xs font-medium text-slate-500">
     Navidad con la Familia Ortiz · Felices Fiestas
   </footer>
 
   <!-- MODAL PANEL DE ADMINISTRACIÓN (Solo Betito) -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white text-slate-950 rounded-[30px] max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-slate-900 overflow-hidden">
-      <div class="px-6 py-5 border-b-2 border-slate-200 flex items-center justify-between bg-slate-50">
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white text-slate-950 rounded-[32px] max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
         <div>
-          <h3 class="text-lg font-extrabold text-slate-950 tracking-tight">Panel de Administración</h3>
-          <p class="text-xs font-semibold text-slate-600">Gestiona a la Familia Ortiz y el estado del sorteo</p>
+          <h3 class="text-lg font-extrabold text-slate-900 tracking-tight">Panel de Administración</h3>
+          <p class="text-xs font-medium text-slate-500">Gestiona a la Familia Ortiz y el estado del sorteo</p>
         </div>
-        <button id="btn-close-admin" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-950 font-bold flex items-center justify-center transition">
+        <button id="btn-close-admin" class="w-9 h-9 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-900 font-bold flex items-center justify-center transition">
           ✕
         </button>
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6">
         <form id="admin-add-form" class="space-y-2">
-          <label for="admin-new-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-900">
+          <label for="admin-new-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
             Agregar participante a la ruleta
           </label>
           <div class="flex gap-2">
@@ -297,9 +476,9 @@
               type="text"
               placeholder="Ej. Vanessa, Mario, Mamá..."
               required
-              class="flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-950 bg-white border-2 border-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              class="flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border-2 border-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-sm font-bold transition">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
               Agregar
             </button>
           </div>
@@ -308,10 +487,10 @@
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
               Participantes (<span id="admin-count">0</span>)
             </h4>
-            <button id="btn-toggle-secrets" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border-2 border-slate-900 text-slate-950 hover:bg-slate-100 transition">
+            <button id="btn-toggle-secrets" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border-2 border-slate-900 text-slate-900 hover:bg-slate-100 transition">
               👁️ Mostrar a quién le tocó
             </button>
           </div>
@@ -320,11 +499,11 @@
         </div>
       </div>
 
-      <div class="px-6 py-4 border-t-2 border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
-        <button id="btn-reset-draw" type="button" class="text-xs font-extrabold px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition">
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-reset-draw" type="button" class="text-xs font-bold px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition">
           🔄 Reiniciar Sorteo
         </button>
-        <button id="btn-close-admin-bottom" type="button" class="text-xs font-extrabold px-5 py-2.5 rounded-xl bg-slate-950 text-white hover:bg-slate-800 transition">
+        <button id="btn-close-admin-bottom" type="button" class="text-xs font-bold px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
           Listo
         </button>
       </div>
@@ -379,6 +558,7 @@
 
     const loginForm = document.getElementById("login-form");
     const loginUserSelect = document.getElementById("login-user");
+    const passFieldWrapper = document.getElementById("pass-field-wrapper");
     const loginPassInput = document.getElementById("login-pass");
     const loginError = document.getElementById("login-error");
 
@@ -399,15 +579,12 @@
     const btnToggleSecrets = document.getElementById("btn-toggle-secrets");
     const btnResetDraw = document.getElementById("btn-reset-draw");
 
+    // Paleta Navidad Blanca Minimalista (Blanco nieve, champán suave, plata escarchada y perla)
     const WHEEL_COLORS = [
-      "#991B1B",
-      "#065F46",
-      "#1E3A8A",
-      "#B45309",
-      "#7F1D1D",
-      "#115E59",
-      "#312E81",
-      "#92400E"
+      "#FFFFFF", // Blanco nieve puro
+      "#FBF3E4", // Champán cálido suave
+      "#EEF3F8", // Plata invernal
+      "#F7EFE2"  // Marfil perlado
     ];
 
     function showView(name) {
@@ -429,6 +606,22 @@
     function getCurrentUser() {
       return participants.find(p => p.id === currentUserId) || null;
     }
+
+    // Mostrar campo de contraseña únicamente si el usuario seleccionado es Betito (Admin)
+    function updatePasswordVisibility() {
+      const selectedId = loginUserSelect.value;
+      const selectedUser = participants.find(p => p.id === selectedId);
+      const needsPassword = Boolean(selectedUser && selectedUser.isAdmin);
+
+      passFieldWrapper.classList.toggle("hidden", !needsPassword);
+      loginPassInput.required = needsPassword;
+      if (!needsPassword) {
+        loginPassInput.value = "";
+      }
+      loginError.classList.add("hidden");
+    }
+
+    loginUserSelect.addEventListener("change", updatePasswordVisibility);
 
     async function initApp() {
       try {
@@ -457,6 +650,7 @@
           participants = Array.isArray(data.participants) ? data.participants : [];
 
           populateLoginSelect();
+          updatePasswordVisibility();
           renderAdminList();
 
           if (!isSpinning) {
@@ -520,7 +714,7 @@
         btnSpin.disabled = true;
         wheelStatusMsg.textContent = me.isAdmin
           ? "Agrega al menos a una persona más desde el Panel Admin para iniciar."
-          : "Esperando a que el administrador agregue a los participantes.";
+          : "Esperando a que Betito agregue a los participantes.";
       } else {
         btnSpin.disabled = false;
         wheelStatusMsg.textContent = "";
@@ -530,17 +724,22 @@
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const selectedId = loginUserSelect.value;
-      const enteredPass = loginPassInput.value.trim();
+      const selectedUser = participants.find(p => p.id === selectedId);
 
-      if (!selectedId) {
+      if (!selectedUser) {
         showLoginError("Selecciona tu nombre de la lista.");
         return;
       }
-      if (enteredPass !== ACCESS_CODE) {
-        showLoginError("Contraseña incorrecta. Intenta de nuevo.");
-        loginPassInput.value = "";
-        loginPassInput.focus();
-        return;
+
+      // Solo exigir contraseña si es administrador (Betito)
+      if (selectedUser.isAdmin) {
+        const enteredPass = loginPassInput.value.trim();
+        if (enteredPass !== ACCESS_CODE) {
+          showLoginError("Contraseña de administrador incorrecta.");
+          loginPassInput.value = "";
+          loginPassInput.focus();
+          return;
+        }
       }
 
       loginError.classList.add("hidden");
@@ -560,13 +759,15 @@
       currentUserId = null;
       sessionStorage.removeItem("ortiz_user_id");
       adminModal.classList.add("hidden");
+      loginUserSelect.value = "";
+      updatePasswordVisibility();
       renderActiveScreen();
     });
 
     function drawWheel(rotationRad) {
       const dpr = window.devicePixelRatio || 1;
       const rect = wheelCanvas.getBoundingClientRect();
-      const size = Math.max(rect.width, 280);
+      const size = Math.max(rect.width, 300);
       wheelCanvas.width = size * dpr;
       wheelCanvas.height = size * dpr;
 
@@ -592,22 +793,22 @@
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
         ctx.fill();
 
-        ctx.strokeStyle = "rgba(253, 230, 138, 0.35)";
+        // Línea divisoria elegante color champán
+        ctx.strokeStyle = "rgba(180, 130, 45, 0.35)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
+        // Texto oscuro nítido (siempre visible para todos los nombres)
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(startAngle + sliceAngle / 2);
         ctx.textAlign = "right";
-        ctx.fillStyle = "#FFFFFF";
-        const fontSize = total > 14 ? 11 : total > 9 ? 13 : 15;
+        ctx.fillStyle = "#0f172a";
+        const fontSize = total > 14 ? 13 : total > 9 ? 15 : 17;
         ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
-        ctx.shadowColor = "rgba(0,0,0,0.6)";
-        ctx.shadowBlur = 4;
 
-        const label = p.name.length > 14 ? p.name.slice(0, 13) + "…" : p.name;
-        ctx.fillText(label, radius - 18, fontSize * 0.35);
+        const label = p.name.length > 15 ? p.name.slice(0, 14) + "…" : p.name;
+        ctx.fillText(label, radius - 22, fontSize * 0.35);
         ctx.restore();
       });
     }
@@ -714,7 +915,7 @@
               particleCount: 110,
               spread: 75,
               origin: { y: 0.6 },
-              colors: ["#FBBF24", "#EF4444", "#10B981", "#FFFFFF"]
+              colors: ["#D97706", "#F59E0B", "#FFFFFF", "#94A3B8"]
             });
 
             setTimeout(() => {
@@ -841,17 +1042,17 @@
 
       participants.forEach((p) => {
         const row = document.createElement("div");
-        row.className = "flex items-center justify-between gap-3 p-3 rounded-xl border-2 border-slate-200 bg-slate-50";
+        row.className = "flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/80";
 
         const left = document.createElement("div");
         left.className = "min-w-0";
 
         const title = document.createElement("p");
-        title.className = "text-sm font-extrabold text-slate-950 truncate";
+        title.className = "text-sm font-bold text-slate-900 truncate";
         title.textContent = p.name + (p.isAdmin ? " (Admin)" : "");
 
         const status = document.createElement("p");
-        status.className = "text-xs font-bold mt-0.5 " + (p.assignedTo ? "text-emerald-700" : "text-amber-700");
+        status.className = "text-xs font-semibold mt-0.5 " + (p.assignedTo ? "text-emerald-700" : "text-amber-700");
 
         if (p.assignedTo) {
           const targetObj = participants.find(x => x.id === p.assignedTo);
@@ -880,19 +1081,34 @@
       });
     }
 
-    function startSnow() {
-      const canvas = document.getElementById("snow-canvas");
+    // =========================================================================
+    // NIEVE MULTICAPA + DESTELLOS DORADOS DEL TRINEO DE SANTA
+    // =========================================================================
+    function startWinterScene() {
+      const canvas = document.getElementById("winter-canvas");
       const ctx = canvas.getContext("2d");
+      const santaSvg = document.getElementById("santa-svg");
+
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
 
-      const flakes = Array.from({ length: 45 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.2 + 0.8,
-        speed: Math.random() * 0.7 + 0.25,
-        drift: Math.random() * 0.4 - 0.2
-      }));
+      // Copos de nieve con 3 niveles de profundidad
+      const flakes = Array.from({ length: 115 }, () => {
+        const layer = Math.random();
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: layer < 0.25 ? Math.random() * 2.6 + 2.4 : layer < 0.7 ? Math.random() * 1.8 + 1.3 : Math.random() * 1.2 + 0.6,
+          speed: layer < 0.25 ? Math.random() * 1.1 + 0.7 : Math.random() * 0.65 + 0.25,
+          swayAmp: Math.random() * 0.6 + 0.2,
+          swayOffset: Math.random() * Math.PI * 2,
+          alpha: layer < 0.25 ? 0.92 : layer < 0.7 ? 0.75 : 0.5
+        };
+      });
+
+      // Partículas de polvo mágico detrás del trineo
+      const sparkles = [];
+      let frameCount = 0;
 
       window.addEventListener("resize", () => {
         width = canvas.width = window.innerWidth;
@@ -900,25 +1116,68 @@
       });
 
       function tick() {
+        frameCount++;
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-        ctx.beginPath();
+
+        // Emitir destellos dorados desde la posición actual del trineo
+        if (santaSvg && frameCount % 2 === 0) {
+          const rect = santaSvg.getBoundingClientRect();
+          if (rect.right > 0 && rect.left < width) {
+            sparkles.push({
+              x: rect.left + rect.width * 0.22 + (Math.random() - 0.5) * 18,
+              y: rect.top + rect.height * 0.68 + (Math.random() - 0.5) * 14,
+              r: Math.random() * 2.2 + 0.8,
+              vx: -Math.random() * 0.8 - 0.2,
+              vy: (Math.random() - 0.5) * 0.5,
+              life: 1
+            });
+          }
+        }
+
+        // Dibujar destellos del trineo
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life -= 0.018;
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(217, 119, 6, ${s.life * 0.65})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Dibujar nieve blanca suave
         flakes.forEach(f => {
-          ctx.moveTo(f.x, f.y);
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           f.y += f.speed;
-          f.x += f.drift;
-          if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
-          if (f.x > width) f.x = 0;
-          if (f.x < 0) f.x = width;
+          f.x += Math.sin(frameCount * 0.015 + f.swayOffset) * f.swayAmp;
+
+          if (f.y > height + 8) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 8) f.x = -8;
+          if (f.x < -8) f.x = width + 8;
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.shadowColor = "rgba(148, 163, 184, 0.35)";
+          ctx.shadowBlur = 4;
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         });
-        ctx.fill();
+        ctx.shadowBlur = 0;
+
         requestAnimationFrame(tick);
       }
+
       tick();
     }
 
-    startSnow();
+    startWinterScene();
     initApp();
   </script>
 </body>
