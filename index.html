@@ -69,7 +69,6 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
-    /* Orbes ambientales detrás del cristal */
     .ambient-orb {
       position: fixed;
       border-radius: 9999px;
@@ -78,14 +77,12 @@
       pointer-events: none;
       z-index: 0;
     }
-    /* Nieve */
     #snow-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
     }
-    /* Puntero superior de la ruleta */
     .wheel-pointer {
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
     }
@@ -134,12 +131,12 @@
     </div>
   </header>
 
-  <!-- Alerta de configuración si faltan credenciales de Firebase -->
+  <!-- Alerta de error de conexión -->
   <div id="config-warning" class="hidden relative z-20 max-w-xl mx-auto mt-6 px-4">
     <div class="rounded-3xl bg-red-950/80 border border-red-400/40 p-5 text-sm text-red-100 backdrop-blur-xl">
-      <p class="font-bold text-base mb-1">Falta conectar Firebase</p>
+      <p class="font-bold text-base mb-1">No se pudo conectar con Firebase</p>
       <p class="text-red-200/90">
-        Abre tu archivo <code class="bg-black/40 px-1.5 py-0.5 rounded">index.html</code> y pega tus credenciales en el bloque <code class="bg-black/40 px-1.5 py-0.5 rounded">firebaseConfig</code> para que la ruleta sincronice en tiempo real entre los celulares de tu familia.
+        Revisa que Firestore Database esté activado en tu proyecto y que las reglas permitan acceso a la colección <code class="bg-black/40 px-1.5 py-0.5 rounded">navidad_ortiz</code>.
       </p>
     </div>
   </div>
@@ -234,7 +231,7 @@
           <canvas id="wheel-canvas" class="w-full h-full rounded-full block"></canvas>
         </div>
 
-        <!-- Botón central decorativo -->
+        <!-- Centro decorativo -->
         <div class="absolute w-14 h-14 rounded-full bg-gradient-to-br from-white/95 to-amber-100/90 border-4 border-amber-500/80 shadow-xl flex items-center justify-center z-10 pointer-events-none">
           <span class="text-xl">❄️</span>
         </div>
@@ -278,7 +275,6 @@
   <!-- MODAL PANEL DE ADMINISTRACIÓN (Solo Betito) -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-white text-slate-950 rounded-[30px] max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-slate-900 overflow-hidden">
-      <!-- Encabezado Admin -->
       <div class="px-6 py-5 border-b-2 border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
           <h3 class="text-lg font-extrabold text-slate-950 tracking-tight">Panel de Administración</h3>
@@ -289,9 +285,7 @@
         </button>
       </div>
 
-      <!-- Cuerpo Admin -->
       <div class="p-6 overflow-y-auto space-y-6">
-        <!-- Agregar participante -->
         <form id="admin-add-form" class="space-y-2">
           <label for="admin-new-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-900">
             Agregar participante a la ruleta
@@ -311,7 +305,6 @@
           <p id="admin-feedback" class="text-xs font-bold min-h-[16px] text-emerald-700"></p>
         </form>
 
-        <!-- Controles de privacidad y lista -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
@@ -326,7 +319,6 @@
         </div>
       </div>
 
-      <!-- Pie Admin -->
       <div class="px-6 py-4 border-t-2 border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
         <button id="btn-reset-draw" type="button" class="text-xs font-extrabold px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition">
           🔄 Reiniciar Sorteo
@@ -350,23 +342,20 @@
       runTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 1. PEGA AQUÍ TUS CREDENCIALES DE FIREBASE (ver instrucciones paso a paso)
-    // =========================================================================
     const firebaseConfig = {
-      apiKey: "PEGA_TU_API_KEY",
-      authDomain: "PEGA_TU_AUTH_DOMAIN",
-      projectId: "PEGA_TU_PROJECT_ID",
-      storageBucket: "PEGA_TU_STORAGE_BUCKET",
-      messagingSenderId: "PEGA_TU_MESSAGING_SENDER_ID",
-      appId: "PEGA_TU_APP_ID"
+      apiKey: "AIzaSyAzaA4eNHIF-azFNk0lulCURdbGHLaY9dw",
+      authDomain: "smiletrack-53116.firebaseapp.com",
+      projectId: "smiletrack-53116",
+      storageBucket: "smiletrack-53116.firebasestorage.app",
+      messagingSenderId: "978800884207",
+      appId: "1:978800884207:web:fdece95c0cf46060745e1a",
+      measurementId: "G-KEJTDFYB23"
     };
 
-    const ACCESS_CODE = String.fromCharCode(49, 57, 49, 55); // Clave familiar
+    const ACCESS_CODE = String.fromCharCode(49, 57, 49, 55);
     const DOC_COLLECTION = "navidad_ortiz";
     const DOC_ID = "sorteo";
 
-    // Estado global
     let db = null;
     let drawDocRef = null;
     let participants = [];
@@ -375,7 +364,6 @@
     let showSecrets = false;
     let currentRotation = 0;
 
-    // Referencias DOM
     const views = {
       loading: document.getElementById("view-loading"),
       login: document.getElementById("view-login"),
@@ -410,16 +398,15 @@
     const btnToggleSecrets = document.getElementById("btn-toggle-secrets");
     const btnResetDraw = document.getElementById("btn-reset-draw");
 
-    // Paleta navideña elegante para gajos de la ruleta
     const WHEEL_COLORS = [
-      "#991B1B", // Carmesí
-      "#065F46", // Verde bosque
-      "#1E3A8A", // Azul medianoche
-      "#B45309", // Dorado champán oscuro
-      "#7F1D1D", // Vino
-      "#115E59", // Pino esmeralda
-      "#312E81", // Índigo invernal
-      "#92400E"  // Ámbar cálido
+      "#991B1B",
+      "#065F46",
+      "#1E3A8A",
+      "#B45309",
+      "#7F1D1D",
+      "#115E59",
+      "#312E81",
+      "#92400E"
     ];
 
     function showView(name) {
@@ -432,22 +419,12 @@
       return participants.find(p => p.id === currentUserId) || null;
     }
 
-    // =========================================================================
-    // 2. INICIALIZACIÓN DE FIREBASE Y SINCRONIZACIÓN EN TIEMPO REAL
-    // =========================================================================
     async function initApp() {
-      if (firebaseConfig.apiKey.startsWith("PEGA_")) {
-        document.getElementById("config-warning").classList.remove("hidden");
-        views.loading.classList.add("hidden");
-        return;
-      }
-
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         drawDocRef = doc(db, DOC_COLLECTION, DOC_ID);
 
-        // Si el documento no existe aún, crear solo a "Betito" como usuario inicial
         const snap = await getDoc(drawDocRef);
         if (!snap.exists()) {
           await setDoc(drawDocRef, {
@@ -463,7 +440,6 @@
           });
         }
 
-        // Escuchar cambios en tiempo real
         onSnapshot(drawDocRef, (snapshot) => {
           if (!snapshot.exists()) return;
           const data = snapshot.data();
@@ -477,7 +453,8 @@
           }
         }, (error) => {
           console.error("Error de Firestore:", error);
-          alert("No se pudo conectar con Firebase. Revisa las reglas de Firestore y tu configuración.");
+          document.getElementById("config-warning").classList.remove("hidden");
+          views.loading.classList.add("hidden");
         });
 
       } catch (err) {
@@ -512,13 +489,11 @@
         return;
       }
 
-      // Mostrar barra de sesión
       navActions.classList.remove("hidden");
       navActions.classList.add("flex");
       navUsername.textContent = me.name;
       btnOpenAdmin.classList.toggle("hidden", !me.isAdmin);
 
-      // Si ya giró anteriormente, mostrar su resultado guardado
       if (me.assignedTo) {
         const target = participants.find(p => p.id === me.assignedTo);
         const targetName = target ? target.name : (me.assignedToName || "Participante");
@@ -528,7 +503,6 @@
         return;
       }
 
-      // Si aún no gira, mostrar la ruleta
       wheelGreetingName.textContent = me.name;
       showView("wheel");
       drawWheel(currentRotation);
@@ -544,9 +518,6 @@
       }
     }
 
-    // =========================================================================
-    // 3. INICIO Y CIERRE DE SESIÓN
-    // =========================================================================
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const selectedId = loginUserSelect.value;
@@ -583,9 +554,6 @@
       renderActiveScreen();
     });
 
-    // =========================================================================
-    // 4. DIBUJO Y ANIMACIÓN DE LA RULETA
-    // =========================================================================
     function drawWheel(rotationRad) {
       const dpr = window.devicePixelRatio || 1;
       const rect = wheelCanvas.getBoundingClientRect();
@@ -608,7 +576,6 @@
         const startAngle = rotationRad + i * sliceAngle;
         const endAngle = startAngle + sliceAngle;
 
-        // Gajo
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, startAngle, endAngle);
@@ -616,12 +583,10 @@
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
         ctx.fill();
 
-        // Línea divisoria dorada sutil
         ctx.strokeStyle = "rgba(253, 230, 138, 0.35)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Texto del nombre (siempre visible para todos, sin tachar ni poner en gris)
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(startAngle + sliceAngle / 2);
@@ -644,9 +609,6 @@
       }
     });
 
-    // =========================================================================
-    // 5. LÓGICA DEL SORTEO SIN REPETICIONES NI BLOQUEOS (TRANSACCIÓN ATÓMICA)
-    // =========================================================================
     btnSpin.addEventListener("click", async () => {
       if (isSpinning || !currentUserId) return;
       btnSpin.disabled = true;
@@ -671,12 +633,10 @@
             throw new Error("Se necesitan al menos 2 participantes.");
           }
 
-          // Personas que ya fueron asignadas a alguien más
           const alreadyTakenIds = new Set(
             list.filter(p => p.assignedTo).map(p => p.assignedTo)
           );
 
-          // Disponibles reales: nadie los ha sacado y no soy yo mismo
           const availableTargets = list.filter(
             p => !alreadyTakenIds.has(p.id) && p.id !== currentUserId
           );
@@ -685,10 +645,6 @@
             throw new Error("No quedan opciones válidas. Pide a Betito reiniciar el sorteo.");
           }
 
-          // Prevención matemática de bloqueo para el último jugador:
-          // Si solo queda 1 persona más por girar además de mí, y esa persona
-          // todavía está disponible como objetivo, debo sacarla yo ahora
-          // para que al final no le toque sacarse a sí misma.
           const remainingOtherSpinners = list.filter(
             p => !p.assignedTo && p.id !== currentUserId
           );
@@ -706,7 +662,6 @@
             chosenTarget = availableTargets[randomIndex];
           }
 
-          // Guardar asignación en Firestore
           const updatedList = list.map((p, idx) =>
             idx === meIndex
               ? {
@@ -721,16 +676,14 @@
           snapshotParticipants = updatedList;
         });
 
-        // Calcular ángulo exacto para aterrizar en el gajo del ganador
         const winnerIndex = snapshotParticipants.findIndex(p => p.id === chosenTarget.id);
         const total = snapshotParticipants.length;
         const sliceAngle = (2 * Math.PI) / total;
 
-        // El puntero está arriba (1.5 * PI)
         const targetMod = (1.5 * Math.PI - (winnerIndex + 0.5) * sliceAngle + 4 * Math.PI) % (2 * Math.PI);
         const currentMod = ((currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
         const delta = (targetMod - currentMod + 2 * Math.PI) % (2 * Math.PI);
-        const jitter = (Math.random() - 0.5) * sliceAngle * 0.45; // Variación natural dentro del gajo
+        const jitter = (Math.random() - 0.5) * sliceAngle * 0.45;
         const fullSpins = 7 * 2 * Math.PI;
 
         const startRot = currentRotation;
@@ -741,7 +694,6 @@
         function animate(now) {
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
-          // Curva suave de frenado (easeOutQuart)
           const eased = 1 - Math.pow(1 - progress, 4);
           currentRotation = startRot + (endRot - startRot) * eased;
           drawWheel(currentRotation);
@@ -749,7 +701,6 @@
           if (progress < 1) {
             requestAnimationFrame(animate);
           } else {
-            // Celebración y revelación
             confetti({
               particleCount: 110,
               spread: 75,
@@ -777,9 +728,6 @@
       }
     });
 
-    // =========================================================================
-    // 6. PANEL DE ADMINISTRACIÓN (EXCLUSIVO PARA BETITO)
-    // =========================================================================
     function openAdmin() {
       adminFeedback.textContent = "";
       renderAdminList();
@@ -923,9 +871,6 @@
       });
     }
 
-    // =========================================================================
-    // 7. EFECTO SUTIL DE NIEVE EN EL FONDO
-    // =========================================================================
     function startSnow() {
       const canvas = document.getElementById("snow-canvas");
       const ctx = canvas.getContext("2d");
